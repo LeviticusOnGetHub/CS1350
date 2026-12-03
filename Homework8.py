@@ -168,11 +168,6 @@ def practice_2_custom_exceptions():
             self.board[row][col] = self.current_player
             # switch player
             self.current_player = 'O' if self.current_player == 'X' else 'X'
-            # check for a winner or tie
-            winner = self.check_winner()
-            if winner or self.is_tie():
-                self.game_over = True
-                raise GameOverError(winner)
 
     # Test the game
     game = TicTacToe()
@@ -217,10 +212,39 @@ def practice_3_complete_system():
             Process a single file with complete error handling.
             """
             # TODO: Implement with try-except-else-finally
+            
+            try:
+                with open(filename, 'r') as f:
+                    data = f.read()
+            except FileNotFoundError:
+                self.failed_files.append(filename)
+                print(f"File not found: {filename}")
+            except PermissionError:
+                self.failed_files.append(filename)
+                print(f"Permission denied: {filename}")
+            except Exception as e:
+                self.failed_files.append(filename)
+                print(f"Error processing {filename}: {e}")
+            else:
+                self.processed_files.append(filename)
+                print(f"Successfully processed {filename}")
+            finally:
+                print(f"Finished attempt to process {filename}")
             # TODO: Handle FileNotFoundError
+            def handle_file_not_found(filename):
+                self.failed_files.append(filename)
+                print(f"File not found: {filename}")
             # TODO: Handle PermissionError
+            def handle_permission_error(filename):
+                self.failed_files.append(filename)
+                print(f"Permission denied: {filename}")
             # TODO: Handle general exceptions
+            def handle_general_exception(filename, e):
+                self.failed_files.append(filename)
+                print(f"Error processing {filename}: {e}")
             # TODO: Ensure file is closed
+            def ensure_file_closed(filename):
+                print(f"Ensuring file is closed for {filename}")
             pass
 
         def process_directory(self, directory):
@@ -228,8 +252,19 @@ def practice_3_complete_system():
             Process all files in directory, collecting errors.
             """
             # TODO: Process each file
+            def handle_file(filename):
+                self.process_file(filename)
+                return self.processed_files, self.failed_files
             # TODO: Continue on errors
+            def continue_on_error(filename):
+                try:
+                    self.process_file(filename)
+                except Exception as e:
+                    print(f"Continuing on error for {filename}: {e}")
             # TODO: Track successes and failures
+            def track_successes_and_failures():
+                return self.processed_files, self.failed_files
+            
             pass
 
         def get_report(self):
@@ -237,7 +272,7 @@ def practice_3_complete_system():
             Get processing report.
             """
             # TODO: Return summary of processing
-            pass
+            return {"processed_files": self.processed_files, "failed_files": self.failed_files}
 
     # Test the processor
     processor = FileProcessor()
@@ -256,5 +291,3 @@ def practice_3_complete_system():
 
 # Run the practice
 practice_3_complete_system()
-```
-
