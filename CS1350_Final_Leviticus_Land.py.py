@@ -59,7 +59,9 @@ print(reverse_string("a"))
 # a price has the form $d.dd: DOLLar sign followed by digits a dot and two digits
 import re
 
+# find all prices in the text using a regular expression
 def find_prices(text):
+    # dollar sign followed by digits a dot and two digits
     return re.findall(r'\$\d+\.\d{2}', text)
 
 print("\n=== question 3's example ===")
