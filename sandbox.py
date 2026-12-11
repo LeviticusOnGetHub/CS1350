@@ -25,8 +25,6 @@ if match3:
     print(f"Student ID: {match3.group()}")
 
 
-#### Beginner — Match with Quantifiers
-
 
 import re
 
@@ -51,4 +49,18 @@ for word in ["cat", "cats", "catch"]:
     m = re.search(r"^cats?$", word)
     found = m.group() if m else "no match"
     print(f"'{word}' → {found}")
+
+def total_by_category(purchases):
+    totals = {}
+    for category, amount in purchases:     # unpack each (category, amount) tuple
+        totals[category] = totals.get(category, 0) + amount
+    return totals
+
+
+def word_count(text):
+    counts = {}
+    for word in text.split():          # split() with no argument splits on any whitespace
+        word = word.lower()            # case-insensitive counting
+        counts[word] = counts.get(word, 0) + 1
+    return counts
 
